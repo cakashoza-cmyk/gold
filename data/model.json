@@ -21,7 +21,7 @@
   }
  ],
  "version": "v1.2",
- "updated_ist": "2026-12-09 02:39 IST",
+ "updated_ist": "2026-12-09 21:27 IST",
  "horizons": {
   "7": {
    "gate": {
@@ -58,10 +58,10 @@
      0
     ],
     "why": {
-     "momentum": "weight set to 0: walk-forward error 4.012% with it vs 3.98% without it, so it did not cut error by at least 1%",
-     "real_yield": "weight set to 0: walk-forward error 3.98% with it vs 3.977% without it, so it did not cut error by at least 1%",
-     "dollar": "weight set to 0: walk-forward error 3.977% with it vs 3.956% without it, so it did not cut error by at least 1%",
-     "rupee": "weight set to 0: walk-forward error 3.956% with it vs 3.987% without it, so it did not cut error by at least 1%"
+     "momentum": "weight set to 0: walk-forward error 4.01% with it vs 3.977% without it, so it did not cut error by at least 1%",
+     "real_yield": "weight set to 0: walk-forward error 3.977% with it vs 3.975% without it, so it did not cut error by at least 1%",
+     "dollar": "weight set to 0: walk-forward error 3.975% with it vs 3.953% without it, so it did not cut error by at least 1%",
+     "rupee": "weight set to 0: walk-forward error 3.953% with it vs 3.985% without it, so it did not cut error by at least 1%"
     }
    },
    "weights": {
@@ -96,12 +96,12 @@
    "end": "2026-11-09",
    "hit_rate": 33.2,
    "naive_hit_rate": 33.2,
-   "mae_pct": 3.987,
-   "naive_mae_pct": 3.987,
+   "mae_pct": 3.985,
+   "naive_mae_pct": 3.985,
    "err_band_pct": 6.39,
    "up_share": 60.7,
    "ungated_hit_rate": 33.7,
-   "ungated_mae_pct": 4.012
+   "ungated_mae_pct": 4.01
   }
  },
  "rules": {
@@ -590,11 +590,15 @@
   ],
   [
    "2026-12-08",
-   -0.69
+   -0.66
+  ],
+  [
+   "2026-12-09",
+   -1.03
   ]
  ],
  "data_last_date": "2026-12-09",
- "ibja_last_date": "2026-12-08",
+ "ibja_last_date": "2026-12-09",
  "formula": "Gold desk prediction ledger, scoring and learning. Numbers only from data/live.json and data/rates.json.\nNo AI is used anywhere here; every number is plain arithmetic or least squares, written to JSON.\n\nPrices\n  International gold in rupees (Rs/10 g, before duty) = COMEX gold (US$/oz) x USD/INR / 31.1035 x 10\n  Landed cost (Rs/10 g, before GST)                   = international x (1 + customs duty%)          [market-value basis]\n  Indian premium (+) / discount (-) %                  = IBJA 999 closing / landed cost - 1\n     (COMEX reference = average of previous and same-day COMEX close, approximating the price at IBJA's afternoon rate)\nForecast of the % change of gold in rupees over h days (h = 7, 30):\n  d% = w_mom * (gold-in-rupees % change over last h days)\n     + w_real * (US 10-yr real yield change over last h days, percentage points)\n     + w_usd * (US broad dollar index % change over last h days)\n     + w_fx * (USD/INR % change over last h days)\n  weights re-fitted every run by ridge least squares on realised history (heavy shrinkage toward 'no change');\n  a variable keeps weight only if it cuts walk-forward error by at least 1%, and the model as a whole must beat 'no change'.\n  The forecast is applied to the IBJA 999 closing rate; live predictions are scored on the IBJA closing rate.",
  "band_pct": {
   "7": 1.0,
@@ -604,13 +608,13 @@
  "lessons": [
   "7-day back-test (2018-11-16 to 2026-11-27, 416 calls, gold in rupees): direction right 35.6% vs 35.6% for 'assume no change'; average error 1.916% vs 1.916%. Un-gated model (all four variables): 35.6% right, error 1.92%.",
   "7-day: no variable has proven predictive value, so the model forecast is 'no change' and it is not used for the call. Gold behaves close to a random walk.",
-  "30-day back-test (2018-12-10 to 2026-11-09, 410 calls, gold in rupees): direction right 33.2% vs 33.2% for 'assume no change'; average error 3.987% vs 3.987%. Un-gated model (all four variables): 33.7% right, error 4.012%.",
+  "30-day back-test (2018-12-10 to 2026-11-09, 410 calls, gold in rupees): direction right 33.2% vs 33.2% for 'assume no change'; average error 3.985% vs 3.985%. Un-gated model (all four variables): 33.7% right, error 4.01%.",
   "30-day: no variable has proven predictive value, so the model forecast is 'no change' and it is not used for the call. Gold behaves close to a random walk.",
   "Rule 'buy on a 3.0% dip, wait after a 3.0% jump' (30-day outcome, since 2017-11-24): right 52.4% of 403 signals (wait: 41.4% of 256, opposite action 58.6%, buy now: 71.4% of 147, opposite action 28.6%).",
   "Rule 'premium/discount above 2.0%': 19 signals in the IBJA history held, right 36.8% (buy now: 36.8% of 19).",
   "Rule sides used for today's call: 'buy after a dip'. Not used: 'wait after a jump', 'buy when India is at a discount', 'wait when India is at a premium'.",
   "Chart indicators (14 tested, 2016-12-09 to 2026-12-09): none cut 21-day error by 1% vs the drift and 'no change', so none feeds the call. Closest on direction: 50-day average above/below 200-day (golden/death cross state), right 56.8% vs 59.8% for 'always the usual direction'. Support levels held 72.8% of touches vs 73.9% for random levels; resistance 63.8% vs 60.3%.",
-  "Live track record: learning, too few results yet (8 scored)."
+  "Live track record: learning, too few results yet (9 scored)."
  ],
  "technical": {
   "series": "International gold in rupees before duty (Rs/10 g) = COMEX gold x USD/INR (ECB) / 31.1035 x 10; highs/lows the same way",
@@ -634,16 +638,16 @@
      "hit": 48.9,
      "drift_hit": 55.6,
      "mae": 1.901,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.04,
      "err_cut_vs_nochange": 1.05,
      "passes": false,
      "decision": {
-      "cost_rule": 0.28,
+      "cost_rule": 0.281,
       "cost_now": 0.238,
       "cost_wait": 0.328,
-      "save_vs_now": -0.042,
+      "save_vs_now": -0.043,
       "save_vs_wait": 0.048
      },
      "periods": {
@@ -680,8 +684,8 @@
      "days": 2380,
      "hit": 50.7,
      "drift_hit": 56.3,
-     "mae": 2.601,
-     "mae_nochange": 2.622,
+     "mae": 2.602,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.13,
      "err_cut_vs_nochange": 0.81,
@@ -689,8 +693,8 @@
      "decision": {
       "cost_rule": 0.527,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
-      "save_vs_now": -0.05,
+      "cost_wait": 0.645,
+      "save_vs_now": -0.051,
       "save_vs_wait": 0.118
      },
      "periods": {
@@ -779,16 +783,16 @@
      "hit": 50.9,
      "drift_hit": 55.6,
      "mae": 1.901,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.02,
      "err_cut_vs_nochange": 1.08,
      "passes": false,
      "decision": {
-      "cost_rule": 0.243,
+      "cost_rule": 0.244,
       "cost_now": 0.238,
       "cost_wait": 0.328,
-      "save_vs_now": -0.005,
+      "save_vs_now": -0.006,
       "save_vs_wait": 0.085
      },
      "periods": {
@@ -826,15 +830,15 @@
      "hit": 53.7,
      "drift_hit": 56.3,
      "mae": 2.599,
-     "mae_nochange": 2.622,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.05,
      "err_cut_vs_nochange": 0.89,
      "passes": false,
      "decision": {
-      "cost_rule": 0.451,
+      "cost_rule": 0.452,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": 0.025,
       "save_vs_wait": 0.193
      },
@@ -879,10 +883,10 @@
      "err_cut_vs_nochange": 2.05,
      "passes": false,
      "decision": {
-      "cost_rule": 0.955,
+      "cost_rule": 0.956,
       "cost_now": 1.0,
       "cost_wait": 1.37,
-      "save_vs_now": 0.045,
+      "save_vs_now": 0.044,
       "save_vs_wait": 0.414
      },
      "periods": {
@@ -924,8 +928,8 @@
      "hit": 52.3,
      "drift_hit": 55.6,
      "mae": 1.908,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.4,
      "err_cut_vs_nochange": 0.7,
      "passes": false,
@@ -970,8 +974,8 @@
      "days": 2380,
      "hit": 53.9,
      "drift_hit": 56.3,
-     "mae": 2.616,
-     "mae_nochange": 2.622,
+     "mae": 2.617,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.72,
      "err_cut_vs_nochange": 0.23,
@@ -979,7 +983,7 @@
      "decision": {
       "cost_rule": 0.492,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.016,
       "save_vs_wait": 0.153
      },
@@ -1017,7 +1021,7 @@
      "days": 2369,
      "hit": 54.2,
      "drift_hit": 59.8,
-     "mae": 3.78,
+     "mae": 3.779,
      "mae_nochange": 3.834,
      "mae_drift": 3.756,
      "err_cut_vs_drift": -0.62,
@@ -1069,8 +1073,8 @@
      "hit": 53.1,
      "drift_hit": 55.6,
      "mae": 1.91,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.51,
      "err_cut_vs_nochange": 0.59,
      "passes": false,
@@ -1116,16 +1120,16 @@
      "hit": 53.9,
      "drift_hit": 56.3,
      "mae": 2.623,
-     "mae_nochange": 2.622,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.96,
      "err_cut_vs_nochange": -0.02,
      "passes": false,
      "decision": {
-      "cost_rule": 0.448,
+      "cost_rule": 0.449,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
-      "save_vs_now": 0.028,
+      "cost_wait": 0.645,
+      "save_vs_now": 0.027,
       "save_vs_wait": 0.196
      },
      "periods": {
@@ -1162,7 +1166,7 @@
      "days": 2369,
      "hit": 56.8,
      "drift_hit": 59.8,
-     "mae": 3.797,
+     "mae": 3.796,
      "mae_nochange": 3.834,
      "mae_drift": 3.756,
      "err_cut_vs_drift": -1.08,
@@ -1214,8 +1218,8 @@
      "hit": 52.4,
      "drift_hit": 55.6,
      "mae": 1.902,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.07,
      "err_cut_vs_nochange": 1.03,
      "passes": false,
@@ -1260,8 +1264,8 @@
      "days": 2380,
      "hit": 55.5,
      "drift_hit": 56.3,
-     "mae": 2.588,
-     "mae_nochange": 2.622,
+     "mae": 2.589,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": 0.37,
      "err_cut_vs_nochange": 1.3,
@@ -1269,7 +1273,7 @@
      "decision": {
       "cost_rule": 0.396,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": 0.08,
       "save_vs_wait": 0.249
      },
@@ -1358,9 +1362,9 @@
      "days": 2385,
      "hit": 43.5,
      "drift_hit": 60.9,
-     "mae": 1.902,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae": 1.903,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.11,
      "err_cut_vs_nochange": 0.99,
      "passes": false,
@@ -1395,8 +1399,8 @@
      "days": 2380,
      "hit": 41.3,
      "drift_hit": 58.7,
-     "mae": 2.609,
-     "mae_nochange": 2.622,
+     "mae": 2.61,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.44,
      "err_cut_vs_nochange": 0.5,
@@ -1404,7 +1408,7 @@
      "decision": {
       "cost_rule": 0.576,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.1,
       "save_vs_wait": 0.068
      },
@@ -1443,7 +1447,7 @@
       "cost_now": 1.0,
       "cost_wait": 1.37,
       "save_vs_now": -0.2,
-      "save_vs_wait": 0.169
+      "save_vs_wait": 0.17
      },
      "periods": {
       "2017-18": {
@@ -1473,17 +1477,17 @@
      "days": 2385,
      "hit": 47.7,
      "drift_hit": 59.5,
-     "mae": 1.906,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae": 1.907,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.31,
      "err_cut_vs_nochange": 0.79,
      "passes": false,
      "decision": {
-      "cost_rule": 0.278,
+      "cost_rule": 0.279,
       "cost_now": 0.238,
       "cost_wait": 0.328,
-      "save_vs_now": -0.04,
+      "save_vs_now": -0.041,
       "save_vs_wait": 0.05
      },
      "periods": {
@@ -1515,8 +1519,8 @@
      "days": 2380,
      "hit": 50.2,
      "drift_hit": 57.5,
-     "mae": 2.603,
-     "mae_nochange": 2.622,
+     "mae": 2.604,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.22,
      "err_cut_vs_nochange": 0.72,
@@ -1524,9 +1528,9 @@
      "decision": {
       "cost_rule": 0.545,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.069,
-      "save_vs_wait": 0.099
+      "save_vs_wait": 0.1
      },
      "periods": {
       "2019-20": {
@@ -1564,10 +1568,10 @@
      "err_cut_vs_nochange": 1.67,
      "passes": false,
      "decision": {
-      "cost_rule": 1.209,
+      "cost_rule": 1.21,
       "cost_now": 1.0,
       "cost_wait": 1.37,
-      "save_vs_now": -0.209,
+      "save_vs_now": -0.21,
       "save_vs_wait": 0.16
      },
      "periods": {
@@ -1604,16 +1608,16 @@
      "hit": 49.1,
      "drift_hit": 55.6,
      "mae": 1.901,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.04,
      "err_cut_vs_nochange": 1.06,
      "passes": false,
      "decision": {
-      "cost_rule": 0.269,
+      "cost_rule": 0.27,
       "cost_now": 0.238,
       "cost_wait": 0.328,
-      "save_vs_now": -0.031,
+      "save_vs_now": -0.032,
       "save_vs_wait": 0.059
      },
      "periods": {
@@ -1650,8 +1654,8 @@
      "days": 2380,
      "hit": 51.9,
      "drift_hit": 56.3,
-     "mae": 2.601,
-     "mae_nochange": 2.622,
+     "mae": 2.602,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.13,
      "err_cut_vs_nochange": 0.8,
@@ -1659,7 +1663,7 @@
      "decision": {
       "cost_rule": 0.485,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.009,
       "save_vs_wait": 0.16
      },
@@ -1697,7 +1701,7 @@
      "days": 2369,
      "hit": 53.4,
      "drift_hit": 59.8,
-     "mae": 3.756,
+     "mae": 3.755,
      "mae_nochange": 3.834,
      "mae_drift": 3.756,
      "err_cut_vs_drift": 0.01,
@@ -1748,9 +1752,9 @@
      "days": 2385,
      "hit": 49.2,
      "drift_hit": 55.6,
-     "mae": 1.902,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae": 1.903,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.1,
      "err_cut_vs_nochange": 1.0,
      "passes": false,
@@ -1795,8 +1799,8 @@
      "days": 2380,
      "hit": 51.1,
      "drift_hit": 56.3,
-     "mae": 2.601,
-     "mae_nochange": 2.622,
+     "mae": 2.602,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.13,
      "err_cut_vs_nochange": 0.81,
@@ -1804,8 +1808,8 @@
      "decision": {
       "cost_rule": 0.55,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
-      "save_vs_now": -0.073,
+      "cost_wait": 0.645,
+      "save_vs_now": -0.074,
       "save_vs_wait": 0.095
      },
      "periods": {
@@ -1893,17 +1897,17 @@
      "days": 2385,
      "hit": 50.8,
      "drift_hit": 55.6,
-     "mae": 1.902,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae": 1.903,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.1,
      "err_cut_vs_nochange": 1.0,
      "passes": false,
      "decision": {
-      "cost_rule": 0.243,
+      "cost_rule": 0.244,
       "cost_now": 0.238,
       "cost_wait": 0.328,
-      "save_vs_now": -0.005,
+      "save_vs_now": -0.006,
       "save_vs_wait": 0.085
      },
      "periods": {
@@ -1940,8 +1944,8 @@
      "days": 2380,
      "hit": 53.6,
      "drift_hit": 56.3,
-     "mae": 2.601,
-     "mae_nochange": 2.622,
+     "mae": 2.602,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.15,
      "err_cut_vs_nochange": 0.79,
@@ -1949,7 +1953,7 @@
      "decision": {
       "cost_rule": 0.448,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": 0.028,
       "save_vs_wait": 0.196
      },
@@ -1987,7 +1991,7 @@
      "days": 2369,
      "hit": 55.7,
      "drift_hit": 59.8,
-     "mae": 3.752,
+     "mae": 3.751,
      "mae_nochange": 3.834,
      "mae_drift": 3.756,
      "err_cut_vs_drift": 0.12,
@@ -2039,8 +2043,8 @@
      "hit": 47.2,
      "drift_hit": 57.7,
      "mae": 1.901,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.04,
      "err_cut_vs_nochange": 1.06,
      "passes": false,
@@ -2085,16 +2089,16 @@
      "days": 2380,
      "hit": 49.8,
      "drift_hit": 57.7,
-     "mae": 2.599,
-     "mae_nochange": 2.622,
+     "mae": 2.6,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.06,
      "err_cut_vs_nochange": 0.87,
      "passes": false,
      "decision": {
-      "cost_rule": 0.565,
+      "cost_rule": 0.566,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.089,
       "save_vs_wait": 0.079
      },
@@ -2184,16 +2188,16 @@
      "hit": 52.3,
      "drift_hit": 58.9,
      "mae": 1.904,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.2,
      "err_cut_vs_nochange": 0.9,
      "passes": false,
      "decision": {
-      "cost_rule": 0.278,
+      "cost_rule": 0.279,
       "cost_now": 0.238,
       "cost_wait": 0.328,
-      "save_vs_now": -0.04,
+      "save_vs_now": -0.041,
       "save_vs_wait": 0.05
      },
      "periods": {
@@ -2226,7 +2230,7 @@
      "hit": 53.3,
      "drift_hit": 59.9,
      "mae": 2.601,
-     "mae_nochange": 2.622,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.13,
      "err_cut_vs_nochange": 0.81,
@@ -2234,9 +2238,9 @@
      "decision": {
       "cost_rule": 0.558,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.082,
-      "save_vs_wait": 0.086
+      "save_vs_wait": 0.087
      },
      "periods": {
       "2019-20": {
@@ -2267,7 +2271,7 @@
      "days": 2369,
      "hit": 58.1,
      "drift_hit": 66.0,
-     "mae": 3.757,
+     "mae": 3.756,
      "mae_nochange": 3.834,
      "mae_drift": 3.756,
      "err_cut_vs_drift": -0.02,
@@ -2313,9 +2317,9 @@
      "days": 2385,
      "hit": 50.6,
      "drift_hit": 57.0,
-     "mae": 1.902,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae": 1.903,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.1,
      "err_cut_vs_nochange": 1.0,
      "passes": false,
@@ -2361,15 +2365,15 @@
      "hit": 47.9,
      "drift_hit": 57.4,
      "mae": 2.602,
-     "mae_nochange": 2.622,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.15,
      "err_cut_vs_nochange": 0.79,
      "passes": false,
      "decision": {
-      "cost_rule": 0.565,
+      "cost_rule": 0.566,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.089,
       "save_vs_wait": 0.079
      },
@@ -2407,17 +2411,17 @@
      "days": 2369,
      "hit": 48.6,
      "drift_hit": 63.7,
-     "mae": 3.758,
+     "mae": 3.757,
      "mae_nochange": 3.834,
      "mae_drift": 3.756,
      "err_cut_vs_drift": -0.04,
      "err_cut_vs_nochange": 1.99,
      "passes": false,
      "decision": {
-      "cost_rule": 1.192,
+      "cost_rule": 1.193,
       "cost_now": 1.0,
       "cost_wait": 1.37,
-      "save_vs_now": -0.192,
+      "save_vs_now": -0.193,
       "save_vs_wait": 0.177
      },
      "periods": {
@@ -2458,9 +2462,9 @@
      "days": 2385,
      "hit": 49.4,
      "drift_hit": 57.0,
-     "mae": 1.902,
-     "mae_nochange": 1.921,
-     "mae_drift": 1.9,
+     "mae": 1.903,
+     "mae_nochange": 1.922,
+     "mae_drift": 1.901,
      "err_cut_vs_drift": -0.1,
      "err_cut_vs_nochange": 1.0,
      "passes": false,
@@ -2506,7 +2510,7 @@
      "hit": 52.1,
      "drift_hit": 57.4,
      "mae": 2.602,
-     "mae_nochange": 2.622,
+     "mae_nochange": 2.623,
      "mae_drift": 2.598,
      "err_cut_vs_drift": -0.15,
      "err_cut_vs_nochange": 0.79,
@@ -2514,7 +2518,7 @@
      "decision": {
       "cost_rule": 0.555,
       "cost_now": 0.476,
-      "cost_wait": 0.644,
+      "cost_wait": 0.645,
       "save_vs_now": -0.079,
       "save_vs_wait": 0.089
      },
@@ -2552,7 +2556,7 @@
      "days": 2369,
      "hit": 51.4,
      "drift_hit": 63.7,
-     "mae": 3.758,
+     "mae": 3.757,
      "mae_nochange": 3.834,
      "mae_drift": 3.756,
      "err_cut_vs_drift": -0.04,
@@ -2563,7 +2567,7 @@
       "cost_now": 1.0,
       "cost_wait": 1.37,
       "save_vs_now": -0.177,
-      "save_vs_wait": 0.192
+      "save_vs_wait": 0.193
      },
      "periods": {
       "2017-18": {
@@ -2603,7 +2607,7 @@
     "decided": 298,
     "hold_pct": 72.8,
     "random_hold_pct": 73.9,
-    "random_n": 4544,
+    "random_n": 4545,
     "periods": {
      "2017-18": {
       "real": [
@@ -2652,7 +2656,7 @@
       ],
       "random": [
        71.4,
-       990
+       991
       ]
      }
     },
@@ -2663,7 +2667,7 @@
     "decided": 354,
     "hold_pct": 63.8,
     "random_hold_pct": 60.3,
-    "random_n": 4530,
+    "random_n": 4527,
     "periods": {
      "2017-18": {
       "real": [
@@ -2682,7 +2686,7 @@
       ],
       "random": [
        58.6,
-       926
+       925
       ]
      },
      "2021-22": {
@@ -2691,8 +2695,8 @@
        83
       ],
       "random": [
-       66.7,
-       939
+       66.8,
+       937
       ]
      },
      "2023-24": {
@@ -2726,8 +2730,8 @@
     "calm": 73.4,
     "turbulent": 80.4,
     "width_pct": 5.8,
-    "today_lo_pct": -4.2,
-    "today_hi_pct": 5.72,
+    "today_lo_pct": -4.22,
+    "today_hi_pct": 5.75,
     "calibrated": true
    },
    "atr": {
@@ -2736,24 +2740,24 @@
     "calm": 71.7,
     "turbulent": 82.7,
     "width_pct": 5.76,
-    "today_lo_pct": -4.05,
-    "today_hi_pct": 5.51,
+    "today_lo_pct": -4.24,
+    "today_hi_pct": 5.78,
     "calibrated": true
    }
   },
   "now": {
    "date": "2026-12-09",
-   "close": 112566.0,
-   "atr": 2981.0,
-   "atr_pct": 2.65,
-   "rsi": 45.9,
-   "macd": -2245.0,
-   "macd_signal": -3272.0,
-   "ma20": 111311.0,
-   "ma50": 119875.0,
-   "ma200": 132096.0,
-   "bb_lo": 103853.0,
-   "bb_hi": 118768.0,
+   "close": 113649.0,
+   "atr": 3154.0,
+   "atr_pct": 2.77,
+   "rsi": 48.3,
+   "macd": -2163.0,
+   "macd_signal": -3257.0,
+   "ma20": 111361.0,
+   "ma50": 119895.0,
+   "ma200": 132101.0,
+   "bb_lo": 103852.0,
+   "bb_hi": 118870.0,
    "don20_hi": 122738.0,
    "don20_lo": 102425.0,
    "don55_hi": 135668.0,
@@ -2785,12 +2789,12 @@
   "method": "Technical view: standard chart indicators on gold in rupees, each back-tested walk-forward before it may count.\n\nSeries: international gold in rupees before duty (Rs/10 g) = COMEX close x USD/INR (ECB) / 31.1035 x 10; daily highs and\nlows the same way from COMEX highs/lows (for ATR, Donchian and swing levels). About 10 years of daily data (2016 on).\nNo look-ahead: every reading on day t uses data up to t only; a swing high/low becomes a level only K days after it.\nEach indicator gives +1 (points up), -1 (points down) or 0 (no signal).\nScores, for horizons of 5, 10 and 21 trading days:\n  hit rate      = share of signal days where the price moved the way the signal pointed; compared with\n                  'always assume the usual direction' (the drift) on the same days\n  error         = forecast a + b*signal, re-fitted every 21 trading days on outcomes already known; compared with\n                  'no change' (0) and with the drift alone (a)\n  decision value= a buyer who must hold gold by day N: signal up -> buy now (pays carrying cost), down -> buy on day N,\n                  none -> half and half; average cost compared with buying immediately and with buying on day N\nGate (same rule as the model): an indicator may feed the main call only if, at 21 trading days (about 30 calendar days,\nthe call's window), it cuts walk-forward error by at least 1% versus the drift alone AND versus 'no change'.\nNumbers only from data/live.json; plain arithmetic, no AI.",
   "passed": [],
   "ibja": {
-   "date": "2026-12-08",
-   "rate": 128966,
-   "intl_date": "2026-12-08",
-   "intl": 112630,
-   "ratio": 1.145,
-   "sessions": 96,
+   "date": "2026-12-09",
+   "rate": 128701,
+   "intl_date": "2026-12-09",
+   "intl": 113649,
+   "ratio": 1.1324,
+   "sessions": 97,
    "testable": false,
    "note": "IBJA-equivalent level = world-price level x (IBJA rate / world price in rupees on the IBJA date); the ratio carries duty and the local premium"
   }

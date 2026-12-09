@@ -823,7 +823,13 @@
 },
 "made_on": "2026-12-02",
 "logged_ist": "2026-12-03 16:29 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-09",
+"realised_ibja_rs": 128701.0,
+"realised_pct": 3.02,
+"error_rs": -3768.0,
+"hit_direction": false
 },
 {
 "id": "2026-12-02-30d",
@@ -1264,6 +1270,100 @@
 },
 "made_on": "2026-12-08",
 "logged_ist": "2026-12-09 02:39 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-09-7d",
+"kind": "model",
+"horizon_days": 7,
+"target_date": "2026-12-16",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 128701.0,
+"error_band_pct": 2.98,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 128701.0,
+"features": [
+3.13,
+0.01,
+0.23,
+-0.527
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-09",
+"logged_ist": "2026-12-09 21:27 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-09-30d",
+"kind": "model",
+"horizon_days": 30,
+"target_date": "2027-01-08",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 128701.0,
+"error_band_pct": 6.39,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 128701.0,
+"features": [
+-9.307,
+0.26,
+2.223,
+-1.522
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-09",
+"logged_ist": "2026-12-09 21:27 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-09-call",
+"news_flag": null,
+"kind": "call",
+"horizon_days": 30,
+"target_date": "2027-01-08",
+"buy_call": "buy part",
+"raw_call": "buy part",
+"downgraded": null,
+"basis": "rules",
+"rule_premium": null,
+"rule_dip": "wait",
+"rules_active": {
+"dip_buy": true,
+"dip_wait": false,
+"prem_buy": false,
+"prem_wait": false
+},
+"ta_votes": [],
+"ta_passed": [],
+"inputs": {
+"ibja_rs": 128701.0,
+"premium_pct": -1.03,
+"gold_rupee_move_pct": 3.13,
+"rules": {
+"prem_pct": 2.0,
+"dip_pct": 3.0,
+"dip_days": 7,
+"call_days": 30
+},
+"repo_pct": 6.0
+},
+"made_on": "2026-12-09",
+"logged_ist": "2026-12-09 21:27 IST",
 "model_version": "v1.2"
 }
 ]
