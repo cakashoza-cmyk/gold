@@ -1323,7 +1323,13 @@
 },
 "made_on": "2026-12-09",
 "logged_ist": "2026-12-09 21:27 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-16",
+"realised_ibja_rs": 124896.0,
+"realised_pct": -2.96,
+"error_rs": 3805.0,
+"hit_direction": false
 },
 {
 "id": "2026-12-09-30d",
@@ -1764,6 +1770,100 @@
 },
 "made_on": "2026-12-15",
 "logged_ist": "2026-12-16 04:11 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-16-7d",
+"kind": "model",
+"horizon_days": 7,
+"target_date": "2026-12-23",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 124896.0,
+"error_band_pct": 2.98,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 124896.0,
+"features": [
+-5.572,
+-0.1,
+0.34,
+-0.541
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-16",
+"logged_ist": "2026-12-16 19:28 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-16-30d",
+"kind": "model",
+"horizon_days": 30,
+"target_date": "2027-01-15",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 124896.0,
+"error_band_pct": 6.41,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 124896.0,
+"features": [
+-7.02,
+-0.13,
+2.046,
+-2.055
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-16",
+"logged_ist": "2026-12-16 19:28 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-16-call",
+"news_flag": null,
+"kind": "call",
+"horizon_days": 30,
+"target_date": "2027-01-15",
+"buy_call": "buy part",
+"raw_call": "buy now",
+"downgraded": "'buy now' softened to 'buy part': the dip rule has been wrong more often than right in the last 180 days of the back-test",
+"basis": "rules",
+"rule_premium": null,
+"rule_dip": "buy now",
+"rules_active": {
+"dip_buy": true,
+"dip_wait": false,
+"prem_buy": false,
+"prem_wait": false
+},
+"ta_votes": [],
+"ta_passed": [],
+"inputs": {
+"ibja_rs": 124896.0,
+"premium_pct": -0.6,
+"gold_rupee_move_pct": -5.57,
+"rules": {
+"prem_pct": 2.0,
+"dip_pct": 3.0,
+"dip_days": 7,
+"call_days": 30
+},
+"repo_pct": 6.0
+},
+"made_on": "2026-12-16",
+"logged_ist": "2026-12-16 19:28 IST",
 "model_version": "v1.2"
 }
 ]
