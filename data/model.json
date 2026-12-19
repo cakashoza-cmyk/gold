@@ -21,7 +21,7 @@
   }
  ],
  "version": "v1.2",
- "updated_ist": "2026-12-19 01:00 IST",
+ "updated_ist": "2026-12-19 14:25 IST",
  "horizons": {
   "7": {
    "gate": {
@@ -114,7 +114,7 @@
   "backtest": {
    "dip": {
     "n": 409,
-    "hit_rate": 51.6,
+    "hit_rate": 51.8,
     "by_call": {
      "wait": {
       "n": 256,
@@ -123,29 +123,29 @@
      },
      "buy now": {
       "n": 153,
-      "hit_rate": 68.6,
-      "opposite_hit_rate": 31.4
+      "hit_rate": 69.3,
+      "opposite_hit_rate": 30.7
      }
     },
-    "base_up": 62.3,
-    "base_down": 37.7,
+    "base_up": 62.6,
+    "base_down": 37.4,
     "base_flat": 31.8,
     "start": "2017-12-04",
     "data": "COMEX gold x USD/INR (ECB), daily, before duty",
     "all_days": {
      "n": 2319,
-     "up_pct": 60.2,
-     "down_pct": 39.8
+     "up_pct": 60.3,
+     "down_pct": 39.7
     },
     "recent": {
      "since": "2026-05-23",
      "n": 41,
-     "hit_rate": 41.5,
+     "hit_rate": 43.9,
      "by_call": {
       "buy now": {
        "n": 27,
-       "hit_rate": 22.2,
-       "opposite_hit_rate": 77.8
+       "hit_rate": 25.9,
+       "opposite_hit_rate": 74.1
       },
       "wait": {
        "n": 14,
@@ -153,8 +153,8 @@
        "opposite_hit_rate": 21.4
       }
      },
-     "base_up": 22.0,
-     "base_down": 78.0,
+     "base_up": 24.4,
+     "base_down": 75.6,
      "base_flat": 19.5
     }
    },
@@ -622,7 +622,7 @@
   ],
   [
    "2026-12-18",
-   -0.81
+   -0.89
   ]
  ],
  "data_last_date": "2026-12-19",
@@ -638,7 +638,7 @@
   "7-day: no variable has proven predictive value, so the model forecast is 'no change' and it is not used for the call. Gold behaves close to a random walk.",
   "30-day back-test (2018-12-19 to 2026-11-18, 410 calls, gold in rupees): direction right 33.9% vs 33.9% for 'assume no change'; average error 3.913% vs 3.913%. Un-gated model (all four variables): 33.7% right, error 3.951%.",
   "30-day: no variable has proven predictive value, so the model forecast is 'no change' and it is not used for the call. Gold behaves close to a random walk.",
-  "Rule 'buy on a 3.0% dip, wait after a 3.0% jump' (30-day outcome, since 2017-12-04): right 51.6% of 409 signals (wait: 41.4% of 256, opposite action 58.6%, buy now: 68.6% of 153, opposite action 31.4%).",
+  "Rule 'buy on a 3.0% dip, wait after a 3.0% jump' (30-day outcome, since 2017-12-04): right 51.8% of 409 signals (wait: 41.4% of 256, opposite action 58.6%, buy now: 69.3% of 153, opposite action 30.7%).",
   "Rule 'premium/discount above 2.0%': 19 signals in the IBJA history held, right 36.8% (buy now: 36.8% of 19).",
   "Rule sides used for today's call: 'buy after a dip'. Not used: 'wait after a jump', 'buy when India is at a discount', 'wait when India is at a premium'.",
   "Chart indicators (14 tested, 2016-12-19 to 2026-12-19): none cut 21-day error by 1% vs the drift and 'no change', so none feeds the call. Closest on direction: 50-day average above/below 200-day (golden/death cross state), right 57.0% vs 59.8% for 'always the usual direction'. Support levels held 72.8% of touches vs 73.1% for random levels; resistance 63.8% vs 58.3%."
@@ -809,7 +809,7 @@
      "days": 2387,
      "hit": 51.0,
      "drift_hit": 55.4,
-     "mae": 1.907,
+     "mae": 1.906,
      "mae_nochange": 1.926,
      "mae_drift": 1.906,
      "err_cut_vs_drift": -0.03,
@@ -954,7 +954,7 @@
      "days": 2387,
      "hit": 52.5,
      "drift_hit": 55.4,
-     "mae": 1.914,
+     "mae": 1.913,
      "mae_nochange": 1.926,
      "mae_drift": 1.906,
      "err_cut_vs_drift": -0.4,
@@ -1001,7 +1001,7 @@
      "days": 2382,
      "hit": 54.1,
      "drift_hit": 56.4,
-     "mae": 2.611,
+     "mae": 2.61,
      "mae_nochange": 2.62,
      "mae_drift": 2.594,
      "err_cut_vs_drift": -0.64,
@@ -1146,7 +1146,7 @@
      "days": 2382,
      "hit": 54.0,
      "drift_hit": 56.4,
-     "mae": 2.617,
+     "mae": 2.616,
      "mae_nochange": 2.62,
      "mae_drift": 2.594,
      "err_cut_vs_drift": -0.88,
@@ -1197,7 +1197,7 @@
      "mae_nochange": 3.846,
      "mae_drift": 3.769,
      "err_cut_vs_drift": -1.11,
-     "err_cut_vs_nochange": 0.9,
+     "err_cut_vs_nochange": 0.91,
      "passes": false,
      "decision": {
       "cost_rule": 0.898,
@@ -1244,7 +1244,7 @@
      "days": 2387,
      "hit": 52.5,
      "drift_hit": 55.4,
-     "mae": 1.907,
+     "mae": 1.906,
      "mae_nochange": 1.926,
      "mae_drift": 1.906,
      "err_cut_vs_drift": -0.04,
@@ -1426,7 +1426,7 @@
      "days": 2382,
      "hit": 41.3,
      "drift_hit": 58.7,
-     "mae": 2.605,
+     "mae": 2.604,
      "mae_nochange": 2.62,
      "mae_drift": 2.594,
      "err_cut_vs_drift": -0.42,
@@ -1546,7 +1546,7 @@
      "days": 2382,
      "hit": 50.5,
      "drift_hit": 57.7,
-     "mae": 2.601,
+     "mae": 2.6,
      "mae_nochange": 2.62,
      "mae_drift": 2.594,
      "err_cut_vs_drift": -0.26,
@@ -1592,7 +1592,7 @@
      "mae_nochange": 3.846,
      "mae_drift": 3.769,
      "err_cut_vs_drift": -0.38,
-     "err_cut_vs_nochange": 1.62,
+     "err_cut_vs_nochange": 1.63,
      "passes": false,
      "decision": {
       "cost_rule": 1.204,
@@ -1877,7 +1877,7 @@
      "mae_nochange": 3.846,
      "mae_drift": 3.769,
      "err_cut_vs_drift": -0.07,
-     "err_cut_vs_nochange": 1.92,
+     "err_cut_vs_nochange": 1.93,
      "passes": false,
      "decision": {
       "cost_rule": 1.092,
@@ -2256,7 +2256,7 @@
      "days": 2382,
      "hit": 53.3,
      "drift_hit": 59.9,
-     "mae": 2.598,
+     "mae": 2.597,
      "mae_nochange": 2.62,
      "mae_drift": 2.594,
      "err_cut_vs_drift": -0.14,
@@ -2302,7 +2302,7 @@
      "mae_nochange": 3.846,
      "mae_drift": 3.769,
      "err_cut_vs_drift": -0.01,
-     "err_cut_vs_nochange": 1.98,
+     "err_cut_vs_nochange": 1.99,
      "passes": false,
      "decision": {
       "cost_rule": 1.147,
@@ -2442,7 +2442,7 @@
      "mae_nochange": 3.846,
      "mae_drift": 3.769,
      "err_cut_vs_drift": -0.06,
-     "err_cut_vs_nochange": 1.93,
+     "err_cut_vs_nochange": 1.94,
      "passes": false,
      "decision": {
       "cost_rule": 1.188,
@@ -2587,7 +2587,7 @@
      "mae_nochange": 3.846,
      "mae_drift": 3.769,
      "err_cut_vs_drift": -0.06,
-     "err_cut_vs_nochange": 1.93,
+     "err_cut_vs_nochange": 1.94,
      "passes": false,
      "decision": {
       "cost_rule": 1.17,
@@ -2694,7 +2694,7 @@
     "decided": 354,
     "hold_pct": 63.8,
     "random_hold_pct": 58.3,
-    "random_n": 4581,
+    "random_n": 4580,
     "periods": {
      "2017-18": {
       "real": [
@@ -2743,7 +2743,7 @@
       ],
       "random": [
        52.3,
-       959
+       958
       ]
      }
     },
@@ -2757,8 +2757,8 @@
     "calm": 73.6,
     "turbulent": 80.1,
     "width_pct": 5.79,
-    "today_lo_pct": -4.15,
-    "today_hi_pct": 5.68,
+    "today_lo_pct": -4.14,
+    "today_hi_pct": 5.67,
     "calibrated": true
    },
    "atr": {
@@ -2767,24 +2767,24 @@
     "calm": 72.4,
     "turbulent": 82.9,
     "width_pct": 5.89,
-    "today_lo_pct": -4.1,
-    "today_hi_pct": 5.63,
+    "today_lo_pct": -4.09,
+    "today_hi_pct": 5.62,
     "calibrated": true
    }
   },
   "now": {
    "date": "2026-12-19",
-   "close": 108795.0,
-   "atr": 2885.0,
+   "close": 108988.0,
+   "atr": 2883.0,
    "atr_pct": 2.65,
-   "rsi": 41.6,
-   "macd": -1913.0,
-   "macd_signal": -2161.0,
-   "ma20": 110168.0,
-   "ma50": 116743.0,
-   "ma200": 130422.0,
-   "bb_lo": 105499.0,
-   "bb_hi": 114836.0,
+   "rsi": 42.0,
+   "macd": -1887.0,
+   "macd_signal": -2154.0,
+   "ma20": 110186.0,
+   "ma50": 116750.0,
+   "ma200": 130423.0,
+   "bb_lo": 105538.0,
+   "bb_hi": 114834.0,
    "don20_hi": 115425.0,
    "don20_lo": 102425.0,
    "don55_hi": 131666.0,
@@ -2819,8 +2819,8 @@
    "date": "2026-12-18",
    "rate": 124974,
    "intl_date": "2026-12-18",
-   "intl": 108902,
-   "ratio": 1.1476,
+   "intl": 109074,
+   "ratio": 1.1458,
    "sessions": 104,
    "testable": false,
    "note": "IBJA-equivalent level = world-price level x (IBJA rate / world price in rupees on the IBJA date); the ratio carries duty and the local premium"
