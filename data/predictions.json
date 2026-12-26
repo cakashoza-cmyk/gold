@@ -280,7 +280,13 @@
 },
 "made_on": "2026-11-23",
 "logged_ist": "2026-11-23 17:20 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-23",
+"realised_ibja_rs": 124076.0,
+"realised_pct": -0.7,
+"error_rs": 869.0,
+"hit_direction": true
 },
 {
 "id": "2026-11-23-call",
@@ -316,7 +322,12 @@
 },
 "made_on": "2026-11-23",
 "logged_ist": "2026-11-23 17:20 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-23",
+"realised_ibja_rs": 124076.0,
+"realised_pct": -0.7,
+"hit_buy_call": true
 },
 {
 "id": "2026-11-25-7d",
@@ -1845,7 +1856,13 @@
 },
 "made_on": "2026-12-16",
 "logged_ist": "2026-12-16 19:28 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-23",
+"realised_ibja_rs": 124076.0,
+"realised_pct": -0.66,
+"error_rs": 820.0,
+"hit_direction": true
 },
 {
 "id": "2026-12-16-30d",
@@ -1939,7 +1956,13 @@
 },
 "made_on": "2026-12-17",
 "logged_ist": "2026-12-18 01:02 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-24",
+"realised_ibja_rs": 125452.0,
+"realised_pct": -0.08,
+"error_rs": 96.0,
+"hit_direction": true
 },
 {
 "id": "2026-12-17-30d",
@@ -2286,6 +2309,100 @@
 },
 "made_on": "2026-12-22",
 "logged_ist": "2026-12-23 02:11 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-24-7d",
+"kind": "model",
+"horizon_days": 7,
+"target_date": "2026-12-31",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 125452.0,
+"error_band_pct": 3.01,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 125452.0,
+"features": [
+-1.065,
+0.05,
+-0.201,
+0.639
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-24",
+"logged_ist": "2026-12-27 00:47 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-24-30d",
+"kind": "model",
+"horizon_days": 30,
+"target_date": "2027-01-23",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 125452.0,
+"error_band_pct": 6.12,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 125452.0,
+"features": [
+1.845,
+0.07,
+1.483,
+-0.032
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-24",
+"logged_ist": "2026-12-27 00:47 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-24-call",
+"news_flag": null,
+"kind": "call",
+"horizon_days": 30,
+"target_date": "2027-01-23",
+"buy_call": "buy part",
+"raw_call": "buy part",
+"downgraded": null,
+"basis": "rules",
+"rule_premium": null,
+"rule_dip": null,
+"rules_active": {
+"dip_buy": true,
+"dip_wait": false,
+"prem_buy": false,
+"prem_wait": false
+},
+"ta_votes": [],
+"ta_passed": [],
+"inputs": {
+"ibja_rs": 125452.0,
+"premium_pct": 0.18,
+"gold_rupee_move_pct": -1.07,
+"rules": {
+"prem_pct": 2.0,
+"dip_pct": 3.0,
+"dip_days": 7,
+"call_days": 30
+},
+"repo_pct": 6.0
+},
+"made_on": "2026-12-24",
+"logged_ist": "2026-12-27 00:47 IST",
 "model_version": "v1.2"
 }
 ]
