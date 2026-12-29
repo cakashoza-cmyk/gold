@@ -391,7 +391,13 @@
 },
 "made_on": "2026-11-25",
 "logged_ist": "2026-11-25 17:39 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": 3.06,
+"error_rs": -3707.0,
+"hit_direction": false
 },
 {
 "id": "2026-11-25-call",
@@ -427,7 +433,12 @@
 },
 "made_on": "2026-11-25",
 "logged_ist": "2026-11-25 17:39 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": 3.06,
+"hit_buy_call": false
 },
 {
 "id": "2026-11-26-7d",
@@ -491,7 +502,13 @@
 },
 "made_on": "2026-11-26",
 "logged_ist": "2026-11-26 17:25 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": 1.72,
+"error_rs": -2104.0,
+"hit_direction": true
 },
 {
 "id": "2026-11-26-call",
@@ -527,7 +544,12 @@
 },
 "made_on": "2026-11-26",
 "logged_ist": "2026-11-26 17:25 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": 1.72,
+"hit_buy_call": true
 },
 {
 "id": "2026-11-27-7d",
@@ -591,7 +613,13 @@
 },
 "made_on": "2026-11-27",
 "logged_ist": "2026-11-27 17:17 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": -1.23,
+"error_rs": 1554.0,
+"hit_direction": true
 },
 {
 "id": "2026-11-27-call",
@@ -627,7 +655,12 @@
 },
 "made_on": "2026-11-27",
 "logged_ist": "2026-11-27 17:17 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": -1.23,
+"hit_buy_call": true
 },
 {
 "id": "2026-11-30-7d",
@@ -2056,7 +2089,13 @@
 },
 "made_on": "2026-12-18",
 "logged_ist": "2026-12-19 01:00 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": -0.18,
+"error_rs": 229.0,
+"hit_direction": true
 },
 {
 "id": "2026-12-18-30d",
@@ -2150,7 +2189,13 @@
 },
 "made_on": "2026-12-21",
 "logged_ist": "2026-12-22 03:53 IST",
-"model_version": "v1.2"
+"model_version": "v1.2",
+"scored": true,
+"realised_on": "2026-12-28",
+"realised_ibja_rs": 124745.0,
+"realised_pct": -0.12,
+"error_rs": 145.0,
+"hit_direction": true
 },
 {
 "id": "2026-12-21-30d",
@@ -2403,6 +2448,100 @@
 },
 "made_on": "2026-12-24",
 "logged_ist": "2026-12-27 00:47 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-28-7d",
+"kind": "model",
+"horizon_days": 7,
+"target_date": "2027-01-04",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 124745.0,
+"error_band_pct": 3.03,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 124745.0,
+"features": [
+0.455,
+0.03,
+-0.401,
+1.212
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-28",
+"logged_ist": "2026-12-29 05:34 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-28-30d",
+"kind": "model",
+"horizon_days": 30,
+"target_date": "2027-01-27",
+"pred_pct": 0.0,
+"direction": "flat",
+"pred_ibja_rs": 124745.0,
+"error_band_pct": 6.43,
+"model_has_edge": false,
+"inputs": {
+"ibja_rs": 124745.0,
+"features": [
+-1.486,
+0.14,
+1.024,
+0.538
+],
+"weights": {
+"momentum": 0.0,
+"real_yield": 0.0,
+"dollar": 0.0,
+"rupee": 0.0
+}
+},
+"made_on": "2026-12-28",
+"logged_ist": "2026-12-29 05:34 IST",
+"model_version": "v1.2"
+},
+{
+"id": "2026-12-28-call",
+"news_flag": null,
+"kind": "call",
+"horizon_days": 30,
+"target_date": "2027-01-27",
+"buy_call": "buy part",
+"raw_call": "buy part",
+"downgraded": null,
+"basis": "rules",
+"rule_premium": null,
+"rule_dip": null,
+"rules_active": {
+"dip_buy": true,
+"dip_wait": false,
+"prem_buy": false,
+"prem_wait": false
+},
+"ta_votes": [],
+"ta_passed": [],
+"inputs": {
+"ibja_rs": 124745.0,
+"premium_pct": -0.57,
+"gold_rupee_move_pct": 0.45,
+"rules": {
+"prem_pct": 2.0,
+"dip_pct": 3.0,
+"dip_days": 7,
+"call_days": 30
+},
+"repo_pct": 6.0
+},
+"made_on": "2026-12-28",
+"logged_ist": "2026-12-29 05:34 IST",
 "model_version": "v1.2"
 }
 ]
