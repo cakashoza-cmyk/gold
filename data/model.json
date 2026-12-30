@@ -21,7 +21,7 @@
   }
  ],
  "version": "v1.2",
- "updated_ist": "2026-12-30 03:14 IST",
+ "updated_ist": "2026-12-30 15:50 IST",
  "horizons": {
   "7": {
    "gate": {
@@ -651,7 +651,7 @@
   ],
   [
    "2026-12-29",
-   0.48
+   0.47
   ]
  ],
  "data_last_date": "2026-12-30",
@@ -740,7 +740,7 @@
      "days": 2379,
      "hit": 50.5,
      "drift_hit": 56.3,
-     "mae": 2.607,
+     "mae": 2.606,
      "mae_nochange": 2.629,
      "mae_drift": 2.604,
      "err_cut_vs_drift": -0.11,
@@ -1182,7 +1182,7 @@
      "err_cut_vs_nochange": 0.12,
      "passes": false,
      "decision": {
-      "cost_rule": 0.436,
+      "cost_rule": 0.437,
       "cost_now": 0.476,
       "cost_wait": 0.639,
       "save_vs_now": 0.04,
@@ -1462,7 +1462,7 @@
      "err_cut_vs_nochange": 0.56,
      "passes": false,
      "decision": {
-      "cost_rule": 0.573,
+      "cost_rule": 0.574,
       "cost_now": 0.476,
       "cost_wait": 0.639,
       "save_vs_now": -0.097,
@@ -2723,7 +2723,7 @@
     "decided": 353,
     "hold_pct": 64.0,
     "random_hold_pct": 59.4,
-    "random_n": 4603,
+    "random_n": 4599,
     "periods": {
      "2017-18": {
       "real": [
@@ -2731,8 +2731,8 @@
        60
       ],
       "random": [
-       66.0,
-       682
+       66.1,
+       681
       ]
      },
      "2019-20": {
@@ -2752,7 +2752,7 @@
       ],
       "random": [
        64.7,
-       934
+       933
       ]
      },
      "2023-24": {
@@ -2762,7 +2762,7 @@
       ],
       "random": [
        56.3,
-       1058
+       1056
       ]
      },
      "2025-26": {
@@ -2796,24 +2796,24 @@
     "calm": 71.9,
     "turbulent": 82.9,
     "width_pct": 5.83,
-    "today_lo_pct": -3.66,
-    "today_hi_pct": 4.91,
+    "today_lo_pct": -3.78,
+    "today_hi_pct": 5.08,
     "calibrated": true
    }
   },
   "now": {
    "date": "2026-12-30",
-   "close": 106993.0,
-   "atr": 2534.0,
-   "atr_pct": 2.37,
-   "rsi": 38.8,
-   "macd": -1875.0,
-   "macd_signal": -1950.0,
-   "ma20": 110152.0,
-   "ma50": 114413.0,
+   "close": 107039.0,
+   "atr": 2622.0,
+   "atr_pct": 2.45,
+   "rsi": 39.0,
+   "macd": -1871.0,
+   "macd_signal": -1949.0,
+   "ma20": 110155.0,
+   "ma50": 114414.0,
    "ma200": 129407.0,
-   "bb_lo": 105538.0,
-   "bb_hi": 114766.0,
+   "bb_lo": 105549.0,
+   "bb_hi": 114760.0,
    "don20_hi": 115425.0,
    "don20_lo": 106814.0,
    "don55_hi": 129419.0,
@@ -2848,8 +2848,8 @@
    "date": "2026-12-29",
    "rate": 124505,
    "intl_date": "2026-12-29",
-   "intl": 106973,
-   "ratio": 1.1639,
+   "intl": 106985,
+   "ratio": 1.1638,
    "sessions": 110,
    "testable": false,
    "note": "IBJA-equivalent level = world-price level x (IBJA rate / world price in rupees on the IBJA date); the ratio carries duty and the local premium"
